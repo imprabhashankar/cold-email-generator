@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmailCraft - Cold Email Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-gradient"></div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon"></span>
+        <span class="toast-text"></span>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="url(#logoGradient)"/>
+                    <path d="M8 12L16 8L24 12V20L16 24L8 20V12Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0" y1="0" x2="32" y2="32">
+                            <stop offset="0%" stop-color="#D85A30"/>
+                            <stop offset="100%" stop-color="#C24F28"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>EmailCraft</span>
+            </div>
+            <h1>Generate Perfect Cold Emails</h1>
+            <p class="subtitle">AI-powered outreach emails that actually get responses</p>
+        </header>
+
+        <div class="main-content">
+
+            <!-- ── LEFT COLUMN: Form ── -->
+            <div class="form-column">
+                <div class="card-header">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 11C11.6569 11 13 9.65685 13 8C13 6.34315 11.6569 5 10 5C8.34315 5 7 6.34315 7 8C7 9.65685 8.34315 11 10 11Z" stroke="#D85A30" stroke-width="1.5"/>
+                        <path d="M3 17C3 14.2386 5.68629 12 9 12H11C14.3137 12 17 14.2386 17 17" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <h2 class="section-heading">Your Information</h2>
+                </div>
+                
+                <div class="form-group" data-required>
+                    <label for="yourName">Your name <span class="required-badge">Required</span></label>
+                    <input type="text" id="yourName" placeholder="e.g., Jane Doe">
+                    <span class="field-error">Please enter your name</span>
+                </div>
+
+                <div class="form-group" data-required>
+                    <label for="yourRole">Role you're targeting <span class="required-badge">Required</span></label>
+                    <input type="text" id="yourRole" placeholder="e.g., Frontend Engineer">
+                    <span class="field-error">Please enter the target role</span>
+                </div>
+
+                <div class="form-group" data-required>
+                    <label for="yourSkills">Your top 3 skills <span class="required-badge">Required</span></label>
+                    <input type="text" id="yourSkills" placeholder="e.g., React, TypeScript, UI/UX Design">
+                    <span class="field-error">Please enter your skills</span>
+                </div>
+
+                <div class="form-group" data-required>
+                    <label for="companyName">Company name <span class="required-badge">Required</span></label>
+                    <input type="text" id="companyName" placeholder="e.g., Acme Inc">
+                    <span class="field-error">Please enter the company name</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="hiringManager">Hiring manager <span class="optional-badge">Optional</span></label>
+                    <input type="text" id="hiringManager" placeholder="e.g., John Smith — defaults to 'Hiring Manager'">
+                </div>
+
+                <div class="form-group" data-required>
+                    <label for="whyCompany">Why this company? <span class="required-badge">Required</span></label>
+                    <textarea id="whyCompany" placeholder="What excites you about this company and role..."></textarea>
+                    <span class="field-error">Please share why this company interests you</span>
+                </div>
+
+                <div class="tone-selector">
+                    <label>Email Tone</label>
+                    <div class="tone-pills">
+                        <button class="tone-pill active" data-tone="professional">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/></svg>
+                            Professional
+                        </button>
+                        <button class="tone-pill" data-tone="friendly">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M5 6H5.01M9 6H9.01M5 9C5 9 6 10 7 10C8 10 9 9 9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                            Friendly
+                        </button>
+                        <button class="tone-pill" data-tone="bold">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2L9 6L13 7L9 8L7 12L5 8L1 7L5 6L7 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                            Bold & Direct
+                        </button>
+                    </div>
+                </div>
+
+                <button class="generate-btn" id="generateBtn">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M9 3L11 7L15 8L11 9L9 15L7 9L3 8L7 7L9 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                    </svg>
+                    Generate Email
+                </button>
+            </div>
+
+            <!-- ── RIGHT COLUMN: Output ── -->
+            <div class="output-column">
+                <div class="card-header">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <rect x="3" y="4" width="14" height="12" rx="2" stroke="#D85A30" stroke-width="1.5"/>
+                        <path d="M3 7L10 11L17 7" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h2 class="section-heading">Generated Email</h2>
+                </div>
+                
+                <div class="empty-state" id="emptyState">
+                    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="32" r="30" stroke="#E5E3DF" stroke-width="2"/>
+                        <path d="M20 26L32 34L44 26" stroke="#E5E3DF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="20" y="22" width="24" height="20" rx="2" stroke="#E5E3DF" stroke-width="2"/>
+                    </svg>
+                    <p>Fill in your details and click <strong>Generate</strong> to create your personalized cold email</p>
+                </div>
+
+                <div class="email-output" id="emailOutput">
+                    <div class="email-subject">
+                        <div class="email-subject-label">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 4H12M2 7H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                            Subject Line
+                        </div>
+                        <div class="email-subject-text" id="emailSubject"></div>
+                    </div>
+
+                    <div class="email-body-wrapper">
+                        <div class="email-body-label">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="3" width="10" height="8" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M4 6H10M4 8H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                            Email Body
+                        </div>
+                        <div class="email-body" id="emailBody"></div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="action-btn primary" id="copyBtn">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M11 5V3.5C11 2.67 10.33 2 9.5 2H3.5C2.67 2 2 2.67 2 3.5V9.5C2 10.33 2.67 11 3.5 11H5" stroke="currentColor" stroke-width="1.5"/></svg>
+                            Copy Email
+                        </button>
+                        <button class="action-btn" id="mailtoBtn">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="4" width="12" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M2 6L8 9.5L14 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                            Open in Mail
+                        </button>
+                    </div>
+
+                    <div class="variation-buttons" id="variationButtons">
+                        <div class="variation-buttons-label">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2V12M2 7H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                            Quick Variations
+                        </div>
+                        <button class="variation-btn" data-variation="Make it shorter">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7H11M5 5L3 7L5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            Make it shorter
+                        </button>
+                        <button class="variation-btn" data-variation="More confident tone">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2L9 5L12 6L9 7L7 12L5 7L2 6L5 5L7 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                            More confident tone
+                        </button>
+                        <button class="variation-btn" data-variation="Add a question at the end">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 5.5C5.5 4.67 6.17 4 7 4C7.83 4 8.5 4.67 8.5 5.5C8.5 6.33 7 6.5 7 7.5M7 9.5H7.005" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                            Add a question at the end
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts loaded in order: key → api → prompts → main app -->
+    <script src="key.js"></script>
+    <script src="api.js"></script>
+    <script src="prompts.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
